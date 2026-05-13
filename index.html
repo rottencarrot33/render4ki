@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Render Retouch</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>Render Retouch</h1>
+    <p>Upload an architectural render, adjust the look, and download.</p>
+  </div>
+
+  <div id="drop-zone">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    <span>Click to upload or drop image here</span>
+    <small>JPG · PNG · WEBP</small>
+  </div>
+
+  <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" />
+
+  <div id="editor" class="hidden">
+
+    <div id="compare-wrap">
+      <img id="img-original" alt="Original" />
+      <div id="enhanced-clip">
+        <img id="img-enhanced" alt="Enhanced" />
+      </div>
+      <div id="divider"></div>
+      <div id="handle">‹›</div>
+      <div class="lbl" id="lbl-e">Enhanced</div>
+      <div class="lbl" id="lbl-o">Original</div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="sliders">
+        <div class="row">
+          <label>Brightness</label>
+          <input type="range" id="sl-brightness" min="85" max="115" step="1" value="100" />
+          <span id="v-brightness">1.00</span>
+        </div>
+        <div class="row">
+          <label>Contrast</label>
+          <input type="range" id="sl-contrast" min="95" max="135" step="1" value="113" />
+          <span id="v-contrast">1.13</span>
+        </div>
+        <div class="row">
+          <label>Saturation</label>
+          <input type="range" id="sl-saturate" min="85" max="135" step="1" value="110" />
+          <span id="v-saturate">1.10</span>
+        </div>
+        <div class="row">
+          <label>Warmth</label>
+          <input type="range" id="sl-sepia" min="0" max="25" step="1" value="7" />
+          <span id="v-sepia">7%</span>
+        </div>
+        <div class="row">
+          <label>Sharpness</label>
+          <input type="range" id="sl-sharp" min="0" max="100" step="1" value="0" />
+          <span id="v-sharp">0%</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-apply" class="btn-primary">Apply</button>
+        <button id="btn-reset">Reset</button>
+        <button id="btn-download" class="btn-download" disabled>⬇ Download</button>
+        <button id="btn-change">Change image</button>
+        <span id="status"></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
